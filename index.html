@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101114">
+<title>FIRA OS | My Second Brain</title>
+
+<style>
+:root {
+  --bg: #101114;
+  --panel: #191a20;
+  --panel2: #202129;
+  --text: #f4f4f6;
+  --muted: #999ba9;
+  --accent: #a78bfa;
+  --border: #30313a;
+  --green: #6ee7b7;
+  --red: #fb7185;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  max-width: 1100px;
+  margin: auto;
+  padding: 22px 16px 100px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 850;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.subtitle, .muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.date {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: right;
+}
+
+h1 {
+  font-size: clamp(26px, 6vw, 38px);
+  line-height: 1.15;
+  margin: 8px 0;
+}
+
+h2 {
+  font-size: 18px;
+  margin: 0 0 15px;
+}
+
+h3 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+.hero {
+  margin-bottom: 24px;
+}
+
+.hero p {
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.stat, .card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 17px;
+  min-width: 0;
+}
+
+.stat strong {
+  display: block;
+  font-size: 27px;
+  margin-top: 6px;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.section {
+  scroll-margin-top: 15px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.field {
+  width: 100%;
+  background: #111217;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+  outline: none;
+}
+
+.field:focus {
+  border-color: var(--accent);
+}
+
+textarea.field {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: var(--accent);
+  color: #171321;
+  font-weight: 750;
+}
+
+.btn.secondary {
+  background: var(--panel2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn.small {
+  font-size: 12px;
+  padding: 7px 10px;
+}
+
+.full {
+  width: 100%;
+}
+
+.list {
+  margin-top: 15px;
+}
+
+.item {
+  background: var(--panel2);
+  border-radius: 11px;
+  padding: 12px;
+  margin-top: 9px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+}
+
+.item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.item p {
+  margin: 4px 0;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: pre-wrap;
+}
+
+.item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.done .item-title {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.delete {
+  background: transparent;
+  color: var(--red);
+  border: 0;
+  padding: 4px;
+  font-size: 12px;
+}
+
+.progress {
+  height: 7px;
+  background: #30313a;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.progress div {
+  height: 100%;
+  background: var(--accent);
+  width: 0;
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(20, 21, 26, .96);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 4px calc(10px + env(safe-area-inset-bottom));
+  z-index: 5;
+  backdrop-filter: blur(12px);
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 11px;
+  text-align: center;
+  padding: 4px;
+}
+
+nav a span {
+  display: block;
+  font-size: 19px;
+  margin-bottom: 2px;
+}
+
+.empty {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 12px 0;
+}
+
+.notice {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+@media (min-width: 700px) {
+  .stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app {
+    padding-top: 35px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <div>
+    <div class="logo">FIRA<span> OS.</span></div>
+    <div class="subtitle">YOUR LIFE. YOUR SYSTEM.</div>
+  </div>
+  <div class="date" id="todayDate"></div>
+</header>
+
+<section class="hero">
+  <div class="subtitle">WELCOME TO YOUR SECOND BRAIN</div>
+  <h1>Build the life<br>you dream of.</h1>
+  <p>Think clearly. Manage your time. Take action every day.</p>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <span>Tasks completed</span>
+    <strong id="completedCount">0</strong>
+  </div>
+  <div class="stat">
+    <span>Tasks remaining</span>
+    <strong id="remainingCount">0</strong>
+  </div>
+  <div class="stat">
+    <span>Active goals</span>
+    <strong id="goalCount">0</strong>
+  </div>
+  <div class="stat">
+    <span>Habits completed today</span>
+    <strong id="habitCount">0</strong>
+  </div>
+</section>
+
+<div class="layout">
+
+<section class="card section" id="tasks">
+  <h2>✓ Today's Tasks</h2>
+  <form id="taskForm">
+    <input class="field" id="taskInput"
+      placeholder="What needs to be done?" required maxlength="180">
+    <select class="field" id="taskPriority">
+      <option value="Important">Important</option>
+      <option value="Normal">Normal</option>
+      <option value="Low">Low priority</option>
+    </select>
+    <button class="btn full">+ Add task</button>
+  </form>
+  <div class="list" id="taskList"></div>
+</section>
+
+<section class="card section" id="goals">
+  <h2>◎ My Future & Goals</h2>
+  <form id="goalForm">
+    <input class="field" id="goalInput"
+      placeholder="What do you want to achieve?" required maxlength="180">
+    <input class="field" id="goalDeadline" type="date"
+      aria-label="Goal deadline">
+    <button class="btn full">+ Create goal</button>
+  </form>
+  <div class="list" id="goalList"></div>
+</section>
+
+<section class="card section" id="habits">
+  <h2>↗ Daily Habits</h2>
+  <form id="habitForm">
+    <input class="field" id="habitInput"
+      placeholder="e.g. Study for 30 minutes" required maxlength="120">
+    <button class="btn full">+ Add habit</button>
+  </form>
+  <div class="list" id="habitList"></div>
+  <p class="notice">Habit checkmarks reset when the local calendar date changes.</p>
+</section>
+
+<section class="card section" id="brain">
+  <h2>▤ My Brain & Notes</h2>
+  <form id="noteForm">
+    <input class="field" id="noteTitle"
+      placeholder="Note title" required maxlength="120">
+    <textarea class="field" id="noteBody"
+      placeholder="Capture an idea, lesson, or thought..." required maxlength="10000"></textarea>
+    <button class="btn full">+ Save note</button>
+  </form>
+  <input class="field" id="noteSearch"
+    placeholder="Search your notes..." aria-label="Search notes">
+  <div class="list" id="noteList"></div>
+</section>
+
+<section class="card section" id="review">
+  <h2>◷ Daily Reflection</h2>
+  <p class="muted">Take a moment to think about your day.</p>
+  <form id="reviewForm">
+    <label class="muted" for="reviewWin">What went well?</label>
+    <textarea class="field" id="reviewWin"
+      placeholder="Your wins today..." maxlength="3000"></textarea>
+    <label class="muted" for="reviewImprove">What can improve?</label>
+    <textarea class="field" id="reviewImprove"
+      placeholder="What did you learn?" maxlength="3000"></textarea>
+    <label class="muted" for="reviewTomorrow">Tomorrow's priority</label>
+    <textarea class="field" id="reviewTomorrow"
+      placeholder="What matters most tomorrow?" maxlength="1000"></textarea>
+    <button class="btn full">Save today's reflection</button>
+  </form>
+  <p class="notice" id="reviewStatus"></p>
+</section>
+
+<section class="card section" id="backup">
+  <h2>⚙ Data & Backups</h2>
+  <p class="muted">
+    Your information is stored in this browser on this device.
+    It is not automatically synchronized to the cloud.
+  </p>
+  <button class="btn full" id="exportBtn">Export my backup</button>
+  <br><br>
+  <label class="btn secondary full" for="importFile"
+    style="display:block;text-align:center">
+    Import a backup
+  </label>
+  <input type="file" id="importFile" accept=".json,application/json"
+    hidden>
+  <br>
+  <button class="btn secondary full" id="clearBtn">Clear all local data</button>
+  <p class="notice">Export backups regularly and keep them somewhere safe.</p>
+  <p class="notice" id="storageStatus"></p>
+</section>
+
+</div>
+</div>
+
+<nav>
+  <a href="#"><span>⌂</span>Home</a>
+  <a href="#tasks"><span>✓</span>Tasks</a>
+  <a href="#goals"><span>◎</span>Goals</a>
+  <a href="#habits"><span>↗</span>Habits</a>
+  <a href="#brain"><span>▤</span>My Brain</a>
+</nav>
+
+<script>
+const $ = id => document.getElementById(id);
+const KEY = "fira-os-data-v1";
+
+function localDate() {
+  const d = new Date();
+  return d.getFullYear() + "-" +
+    String(d.getMonth() + 1).padStart(2, "0") + "-" +
+    String(d.getDate()).padStart(2, "0");
+}
+
+function emptyData() {
+  return {
+    tasks: [],
+    goals: [],
+    habits: [],
+    notes: [],
+    reviews: {}
+  };
+}
+
+let data = emptyData();
+
+try {
+  const saved = localStorage.getItem(KEY);
+  if (saved) data = {...emptyData(), ...JSON.parse(saved)};
+} catch (e) {
+  alert("Saved data could not be read. Export or recover a backup if available.");
+}
+
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(data));
+    $("storageStatus").textContent = "Saved in this browser.";
+    render();
+  } catch (e) {
+    $("storageStatus").textContent =
+      "Storage failed. Export your data or remove large notes.";
+    alert("Could not save. Export your data if possible.");
+  }
+}
+
+function safe(text) {
+  return String(text).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function makeId() {
+  return Date.now().toString(36) +
+    Math.random().toString(36).slice(2, 9);
+}
+
+function makeItem(title, detail, checked, onToggle, onDelete) {
+  const item = document.createElement("div");
+  item.className = "item" + (checked ? " done" : "");
+
+  const box = document.createElement("input");
+  box.type = "checkbox";
+  box.checked = !!checked;
+  box.setAttribute("aria-label", "Mark complete");
+  box.addEventListener("change", onToggle);
+
+  const content = document.createElement("div");
+  content.className = "item-content";
+
+  const heading = document.createElement("div");
+  heading.className = "item-title";
+  heading.textContent = title;
+  content.appendChild(heading);
+
+  if (detail) {
+    const p = document.createElement("p");
+    p.textContent = detail;
+    content.appendChild(p);
+  }
+
+  const del = document.createElement("button");
+  del.className = "delete";
+  del.textContent = "Delete";
+  del.addEventListener("click", onDelete);
+
+  item.append(box, content, del);
+  return item;
+}
+
+function showList(id, items, emptyMessage) {
+  const el = $(id);
+  el.replaceChildren();
+
+  if (!items.length) {
+    const p = document.createElement("div");
+    p.className = "empty";
+    p.textContent = emptyMessage;
+    el.appendChild(p);
+  } else {
+    items.forEach(item => el.appendChild(item));
+  }
+}
+
+function renderTasks() {
+  const list = data.tasks.map(task =>
+    makeItem(
+      task.title,
+      task.priority + (task.done ? " · Completed" : ""),
+      task.done,
+      () => {
+        task.done = !task.done;
+        save();
+      },
+      () => {
+        data.tasks = data.tasks.filter(t => t.id !== task.id);
+        save();
+      }
+    )
+  );
+
+  showList("taskList", list, "Your task list is empty.");
+  $("completedCount").textContent =
+    data.tasks.filter(t => t.done).length;
+  $("remainingCount").textContent =
+    data.tasks.filter(t => !t.done).length;
+}
+
+function renderGoals() {
+  const list = data.goals.map(goal => {
+    const item = document.createElement("div");
+    item.className = "item";
+
+    const content = document.createElement("div");
+    content.className = "item-content";
+
+    const title = document.createElement("div");
+    title.textContent = goal.title;
+    content.appendChild(title);
+
+    const p = document.createElement("p");
+    p.textContent = goal.deadline
+      ? "Target: " + goal.deadline
+      : "No deadline set";
+    content.appendChild(p);
+
+    const progress = document.createElement("input");
+    progress.type = "range";
+    progress.min = 0;
+    progress.max = 100;
+    progress.value = goal.progress || 0;
+    progress.style.width = "100%";
+    progress.setAttribute("aria-label", "Goal progress");
+    progress.addEventListener("change", () => {
+      goal.progress = Number(progress.value);
+      save();
+    });
+    content.appendChild(progress);
+
+    const pct = document.createElement("p");
+    pct.textContent = (goal.progress || 0) + "% complete";
+    content.appendChild(pct);
+
+    const del = document.createElement("button");
+    del.className = "delete";
+    del.textContent = "Delete";
+    del.addEventListener("click", () => {
+      data.goals = data.goals.filter(g => g.id !== goal.id);
+      save();
+    });
+
+    item.append(content, del);
+    return item;
+  });
+
+  showList("goalList", list, "Your next chapter starts with one goal.");
+  $("goalCount").textContent = data.goals.length;
+}
+
+function renderHabits() {
+  const today = localDate();
+
+  const list = data.habits.map(habit =>
+    makeItem(
+      habit.title,
+      habit.lastDone === today ? "Completed today" : "Not completed today",
+      habit.lastDone === today,
+      () => {
+        habit.lastDone = habit.lastDone === today ? "" : today;
+        save();
+      },
+      () => {
+        data.habits = data.habits.filter(h => h.id !== habit.id);
+        save();
+      }
+    )
+  );
+
+  showList("habitList", list, "Add a few habits that matter.");
+  $("habitCount").textContent =
+    data.habits.filter(h => h.lastDone === today).length;
+}
+
+function renderNotes() {
+  const query = $("noteSearch").value.toLowerCase().trim();
+
+  const filtered = data.notes.filter(note =>
+    (note.title + " " + note.body).toLowerCase().includes(query)
+  );
+
+  const list = filtered.map(note =>
+    makeItem(
+      note.title,
+      note.body,
+      false,
+      () => {},
+      () => {
+        data.notes = data.notes.filter(n => n.id !== note.id);
+        save();
+      }
+    )
+  );
+
+  showList("noteList", list, "Your saved knowledge will appear here.");
+}
+
+function renderReview() {
+  const review = data.reviews[localDate()] || {};
+  $("reviewWin").value = review.win || "";
+  $("reviewImprove").value = review.improve || "";
+  $("reviewTomorrow").value = review.tomorrow || "";
+  $("reviewStatus").textContent = review.updated
+    ? "Today's reflection is saved."
+    : "No reflection saved today.";
+}
+
+function render() {
+  renderTasks();
+  renderGoals();
+  renderHabits();
+  renderNotes();
+  renderReview();
+}
+
+$("todayDate").textContent =
+  new Date().toLocaleDateString(undefined, {
+    weekday: "short",
+    month: "short",
+    day: "numeric"
+  });
+
+$("taskForm").addEventListener("submit", e => {
+  e.preventDefault();
+  data.tasks.unshift({
+    id: makeId(),
+    title: $("taskInput").value.trim(),
+    priority: $("taskPriority").value,
+    done: false
+  });
+  $("taskInput").value = "";
+  save();
+});
+
+$("goalForm").addEventListener("submit", e => {
+  e.preventDefault();
+  data.goals.unshift({
+    id: makeId(),
+    title: $("goalInput").value.trim(),
+    deadline: $("goalDeadline").value,
+    progress: 0
+  });
+  $("goalInput").value = "";
+  $("goalDeadline").value = "";
+  save();
+});
+
+$("habitForm").addEventListener("submit", e => {
+  e.preventDefault();
+  data.habits.push({
+    id: makeId(),
+    title: $("habitInput").value.trim(),
+    lastDone: ""
+  });
+  $("habitInput").value = "";
+  save();
+});
+
+$("noteForm").addEventListener("submit", e => {
+  e.preventDefault();
+  data.notes.unshift({
+    id: makeId(),
+    title: $("noteTitle").value.trim(),
+    body: $("noteBody").value.trim(),
+    created: new Date().toISOString()
+  });
+  $("noteTitle").value = "";
+  $("noteBody").value = "";
+  save();
+});
+
+$("noteSearch").addEventListener("input", renderNotes);
+
+$("reviewForm").addEventListener("submit", e => {
+  e.preventDefault();
+  data.reviews[localDate()] = {
+    win: $("reviewWin").value,
+    improve: $("reviewImprove").value,
+    tomorrow: $("reviewTomorrow").value,
+    updated: new Date().toISOString()
+  };
+  save();
+  $("reviewStatus").textContent = "Reflection saved successfully.";
+});
+
+$("exportBtn").addEventListener("click", () => {
+  const blob = new Blob(
+    [JSON.stringify(data, null, 2)],
+    {type: "application/json"}
+  );
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "fira-os-backup-" + localDate() + ".json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+$("importFile").addEventListener("change", async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  try {
+    const imported = JSON.parse(await file.text());
+
+    if (
+      !imported ||
+      !Array.isArray(imported.tasks) ||
+      !Array.isArray(imported.goals) ||
+      !Array.isArray(imported.habits) ||
+      !Array.isArray(imported.notes) ||
+      !imported.reviews ||
+      typeof imported.reviews !== "object"
+    ) {
+      throw new Error("Invalid backup");
+    }
+
+    if (!confirm("Replace current data with this backup?")) return;
+
+    data = imported;
+    save();
+    alert("Backup restored.");
+  } catch {
+    alert("Could not import this file. Check that it is a valid FIRA OS backup.");
+  } finally {
+    e.target.value = "";
+  }
+});
+
+$("clearBtn").addEventListener("click", () => {
+  if (!confirm("Delete ALL FIRA OS data saved in this browser? Export a backup first if needed.")) return;
+  data = emptyData();
+  save();
+});
+
+render();
+</script>
+</body>
+</html>
